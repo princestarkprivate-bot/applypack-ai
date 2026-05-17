@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create tailored resumes and cover letters in minutes.">
+    <title>OfferForge Resume Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#app" aria-label="OfferForge home">
+        <span class="brand-mark">OF</span>
+        <span>OfferForge</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#pricing">Pricing</a>
+        <a href="#app">Builder</a>
+        <a href="#jobs">Jobs</a>
+        <a class="nav-cta" href="#checkout">Get premium</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Resume studio for job seekers</p>
+          <h1 id="hero-title">OfferForge Resume Studio</h1>
+          <p class="hero-text">Turn rough experience into a polished application pack, then search matched jobs using the same role and skills.</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#app">Start building</a>
+            <a class="secondary-link" href="#pricing">See plans</a>
+          </div>
+          <dl class="hero-stats" aria-label="Product highlights">
+            <div>
+              <dt>4</dt>
+              <dd>Output formats</dd>
+            </div>
+            <div>
+              <dt>10 min</dt>
+              <dd>First draft</dd>
+            </div>
+            <div>
+              <dt>$9</dt>
+              <dd>Launch price</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero-media">
+          <img src="assets/hero-resume-workspace.png" alt="Laptop showing a resume workspace on a clean desk">
+        </div>
+      </section>
+
+      <section class="builder-section" id="app" aria-labelledby="builder-title">
+        <div class="section-heading">
+          <p class="eyebrow">Live builder</p>
+          <h2 id="builder-title">Create the draft</h2>
+        </div>
+
+        <div class="builder-layout">
+          <form class="builder-panel" id="resume-form">
+            <div class="field-grid">
+              <label>
+                Full name
+                <input id="fullName" name="fullName" type="text" value="Aarav Sharma" autocomplete="name">
+              </label>
+              <label>
+                Target role
+                <input id="targetRole" name="targetRole" type="text" value="Frontend Developer">
+              </label>
+              <label>
+                Experience level
+                <select id="level" name="level">
+                  <option>Entry level</option>
+                  <option selected>Mid level</option>
+                  <option>Senior</option>
+                  <option>Career switcher</option>
+                </select>
+              </label>
+              <label>
+                Tone
+                <select id="tone" name="tone">
+                  <option selected>Confident</option>
+                  <option>Warm</option>
+                  <option>Direct</option>
+                  <option>Executive</option>
+                </select>
+              </label>
+              <label>
+                Location
+                <input id="location" name="location" type="text" value="Remote">
+              </label>
+            </div>
+
+            <label>
+              Current or recent work
+              <textarea id="experience" name="experience" rows="5">Built responsive ecommerce pages, improved website speed, worked with designers, fixed UI bugs, and helped launch new product pages.</textarea>
+            </label>
+
+            <label>
+              Skills
+              <input id="skills" name="skills" type="text" value="React, JavaScript, CSS, accessibility, performance, Git">
+            </label>
+
+            <label>
+              Job description or company need
+              <textarea id="jobNeed" name="jobNeed" rows="5">The company needs a frontend developer who can build clean interfaces, improve conversion, collaborate with product teams, and ship reliable features quickly.</textarea>
+            </label>
+
+            <div class="button-row">
+              <button class="primary-button" type="submit">Generate</button>
+              <button class="ghost-button" type="button" id="clearBtn">Reset sample</button>
+            </div>
+          </form>
+
+          <section class="preview-panel" aria-labelledby="preview-title">
+            <div class="preview-toolbar">
+              <div>
+                <p class="eyebrow">Preview</p>
+                <h3 id="preview-title">Candidate pack</h3>
+              </div>
+              <div class="tool-buttons" aria-label="Output actions">
+                <button type="button" id="copyBtn" title="Copy output" aria-label="Copy output">
+                  <span aria-hidden="true">C</span>
+                </button>
+                <button type="button" id="downloadBtn" title="Download text" aria-label="Download text">
+                  <span aria-hidden="true">D</span>
+                </button>
+                <button type="button" id="printBtn" title="Print" aria-label="Print">
+                  <span aria-hidden="true">P</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Output type">
+              <a class="tab active" href="#output-resume" data-tab="resume" role="tab" aria-selected="true">Resume</a>
+              <a class="tab" href="#output-cover" data-tab="cover" role="tab" aria-selected="false">Cover letter</a>
+              <a class="tab" href="#output-pitch" data-tab="pitch" role="tab" aria-selected="false">Recruiter pitch</a>
+              <a class="tab" href="#output-linkedin" data-tab="linkedin" role="tab" aria-selected="false">LinkedIn post</a>
+            </div>
+
+            <article class="document-preview" id="output" aria-live="polite"></article>
+          </section>
+        </div>
+      </section>
+
+      <section class="jobs-section" id="jobs" aria-labelledby="jobs-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Matched search</p>
+            <h2 id="jobs-title">Find jobs that fit this draft</h2>
+          </div>
+          <p class="section-note">Open live searches based on your target role, skills, and location.</p>
+        </div>
+
+        <div class="job-search-panel">
+          <div class="job-query" aria-label="Generated job search query">
+            <span>Search query</span>
+            <strong id="jobQuery">Frontend Developer React JavaScript Remote</strong>
+          </div>
+          <div class="job-links" id="jobLinks" aria-label="Job search links"></div>
+        </div>
+
+        <div class="job-match-grid" id="jobMatches" aria-label="Suggested matching roles"></div>
+      </section>
+
+      <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
+        <div class="section-heading">
+          <p class="eyebrow">Upgrade options</p>
+          <h2 id="pricing-title">Choose your job search pack</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Free builder</h3>
+            <p>Generate a basic resume summary, role-focused bullets, a recruiter pitch, and a LinkedIn post draft.</p>
+            <strong>$0</strong>
+          </article>
+          <article class="price-card featured" id="checkout">
+            <h3>Premium job pack</h3>
+            <p>Get editable resume templates, cover letter variants, interview answers, and a focused application checklist.</p>
+            <strong>$9</strong>
+            <a class="primary-link" href="https://buy.stripe.com/test_replace_this" target="_blank" rel="noreferrer">Buy premium pack</a>
+          </article>
+          <article class="price-card">
+            <h3>Custom rewrite</h3>
+            <p>Add a personal review when you want a polished, human-edited version before sending applications.</p>
+            <strong>$49</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>OfferForge Resume Studio</span>
+      <span>Build stronger applications with less blank-page stress.</span>
+    </footer>
+
+    <script src="script.js?v=4"></script>
+  </body>
+</html>
